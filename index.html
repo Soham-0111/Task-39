@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proper Message Box Corner</title>
+
+<style>
+body{
+  margin:0;
+  background:#ececec;
+  font-family:Segoe UI, sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:40px 15px;
+}
+
+.chat{
+  width:100%;
+  max-width:500px;
+}
+
+/* Base Bubble */
+.message{
+  position:relative;
+  padding:18px 24px;
+  margin:25px 0;
+  max-width:80%;
+  font-size:18px;
+  line-height:1.5;
+  color:#fff;
+  border-radius:28px;
+  background:linear-gradient(135deg,#ff7a18,#1f8dd6);
+}
+
+/* LEFT MESSAGE */
+.left{
+  border-bottom-left-radius:8px;
+}
+
+/* Left Tail */
+.left::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:-10px;
+  width:0;
+  height:0;
+  border-right:12px solid #ff7a18;
+  border-top:12px solid transparent;
+  border-bottom:12px solid transparent;
+}
+
+/* RIGHT MESSAGE */
+.right{
+  margin-left:auto;
+  border-bottom-right-radius:8px;
+}
+
+/* Right Tail */
+.right::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  right:-10px;
+  width:0;
+  height:0;
+  border-left:12px solid #1f8dd6;
+  border-top:12px solid transparent;
+  border-bottom:12px solid transparent;
+}
+
+</style>
+</head>
+<body>
+
+<div class="chat">
+
+  <div class="message left">
+    This is a properly rounded left message box.
+  </div>
+
+  <div class="message right">
+    This is a properly rounded right message box.
+  </div>
+
+</div>
+
+</body>
+</html>
